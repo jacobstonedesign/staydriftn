@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@theme {
+  --color-cyan-accent: #00E5FF;
+  --color-green-accent: #39FF14;
+  --color-card-dark: #0f172a;
+  --font-heading: "Barlow Condensed", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-body);
+}
+
+/* Dot grid background for light sections */
+.dot-grid {
+  background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-color: #ffffff;
+}
+
+/* Section title styles */
+.section-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Button styles */
+.btn-cyan {
+  background-color: #00E5FF;
+  color: #000000;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+.btn-cyan:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+  transition: background-color 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.btn-green {
+  background-color: #39FF14;
+  color: #000000;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+.btn-green:hover {
+  opacity: 0.9;
+}
+
+/* Cyan checkmark list */
+.checkmark-list li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.checkmark-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #00E5FF;
+  font-weight: 700;
+}
+
+/* Accordion animation */
+.accordion-content {
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
