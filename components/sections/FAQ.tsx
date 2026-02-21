@@ -13,17 +13,14 @@ export default function FAQ() {
       <div className="absolute top-0 left-0 pointer-events-none" style={{ zIndex: 1 }}>
         <img src="/images/faq-corner-tl.svg" alt="" style={{ display: 'block' }} />
       </div>
-      {/* Top-right decoration */}
-      <div className="absolute top-0 right-0 pointer-events-none" style={{ zIndex: 1 }}>
-        <img src="/images/faq-corner-tr.svg" alt="" style={{ display: 'block' }} />
-      </div>
       {/* Bottom-right badge */}
-      <div className="absolute bottom-5 right-5 pointer-events-none" style={{ width: 72, height: 72 }}>
+      <div className="absolute bottom-5 right-5 pointer-events-none" style={{ width: 72, height: 72, position: 'absolute' }}>
         <Image
           src="/images/faq-corner-btn.png"
           unoptimized
           alt=""
-          fill
+          width={72}
+          height={72}
           className="object-contain"
         />
       </div>
