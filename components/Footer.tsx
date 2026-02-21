@@ -9,24 +9,16 @@ export default function Footer() {
       {/* Single consistent container for all footer content */}
       <div className="max-w-7xl mx-auto px-8">
 
-        {/* Main row */}
-        <div className="py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        {/* Main row — logos align with hashtag text only */}
+        <div className="pt-10 pb-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
 
-          {/* Left — Big hashtag, left-aligns with copyright below */}
-          <div>
-            <p
-              className="uppercase text-black leading-none"
-              style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(64px, 11vw, 150px)', letterSpacing: '3.6px', lineHeight: 1 }}
-            >
-              #staydriftn
-            </p>
-            <p
-              className="mt-2"
-              style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.5)' }}
-            >
-              Drift School &amp; Experiences — Okinawa, Japan
-            </p>
-          </div>
+          {/* Left — Big hashtag only */}
+          <p
+            className="uppercase text-black leading-none"
+            style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(64px, 11vw, 150px)', letterSpacing: '3.6px', lineHeight: 1 }}
+          >
+            #staydriftn
+          </p>
 
           {/* Right — 3 logos */}
           <div className="flex items-end gap-8 flex-shrink-0">
@@ -61,6 +53,14 @@ export default function Footer() {
             </div>
           </div>
         </div>
+
+        {/* Subtitle */}
+        <p
+          className="pb-6"
+          style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.5)' }}
+        >
+          Drift School &amp; Experiences — Okinawa, Japan
+        </p>
 
         {/* Bottom bar — same container, same left/right edges */}
         <div className="border-t border-black/10 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">

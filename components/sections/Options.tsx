@@ -139,7 +139,7 @@ export default function Options() {
                 {/* CTA — always at bottom */}
                 <div className="px-6 pb-6 pt-5">
                   <a
-                    href="#contact"
+                    href="#pricing"
                     className="flex items-center justify-center gap-2 w-full"
                     style={{
                       backgroundColor: isDark ? '#ffffff' : '#00d9ff',
@@ -152,7 +152,7 @@ export default function Options() {
                       height: '44px',
                     }}
                   >
-                    BOOK NOW
+                    VIEW PRICING
                     <img src="/icons/icon-arrow.svg" alt="" className="w-4 h-4" />
                   </a>
                 </div>
