@@ -16,7 +16,7 @@ export default function CarRentals() {
         <div className="text-center mb-14">
           <h2
             className="font-black italic uppercase text-black leading-none mb-4"
-            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.5rem, 6vw, 64px)', letterSpacing: '3.6px' }}
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.8rem, 8vw, 72px)', letterSpacing: '3.6px' }}
           >
             Drift Car Rentals
           </h2>

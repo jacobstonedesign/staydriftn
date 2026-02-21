@@ -21,7 +21,7 @@ export default function Footer() {
           </p>
 
           {/* Right — 3 logos */}
-          <div className="flex items-end gap-8 flex-shrink-0">
+          <div className="flex flex-wrap items-end gap-6 md:gap-8 flex-shrink-0">
             {/* STAYDRIFTN RENTALS logo */}
             <div className="relative flex-shrink-0" style={{ width: '150px', height: '95px' }}>
               <Image
@@ -42,8 +42,8 @@ export default function Footer() {
               />
             </div>
 
-            {/* Partner logo (Ishikawa Kaitai) */}
-            <div className="relative flex-shrink-0" style={{ width: '140px', height: '70px' }}>
+            {/* Partner logo (Ishikawa Kaitai) — breaks to new line on mobile */}
+            <div className="relative flex-shrink-0 md:flex-shrink-0" style={{ width: '140px', height: '70px' }}>
               <Image
                 src="/images/footer-partner.png"
                 alt="Ishikawa Kaitai"
@@ -56,7 +56,7 @@ export default function Footer() {
 
         {/* Subtitle */}
         <p
-          className="pb-6"
+          className="pb-6 pt-8 md:pt-0"
           style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.5)' }}
         >
           Drift School &amp; Experiences — Okinawa, Japan

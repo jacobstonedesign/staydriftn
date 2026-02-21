@@ -16,7 +16,7 @@ export default function Options() {
         <div className="text-center mb-16">
           <h2
             className="font-black italic uppercase text-black mb-4 leading-none"
-            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.5rem, 6vw, 72px)', letterSpacing: '3.6px' }}
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.8rem, 8vw, 72px)', letterSpacing: '3.6px' }}
           >
             Options for All Skill Levels
           </h2>

@@ -82,13 +82,13 @@ export const pricing = [
 ]
 
 export const schedule = [
-  { date: 'Jan 5',  day: 'Mon', morning: 'Drift session',  afternoon: 'Not available' },
-  { date: 'Jan 9',  day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Jan 12', day: 'Mon', morning: 'Not available',  afternoon: 'Drift session' },
-  { date: 'Jan 13', day: 'Tue', morning: 'Drift session',  afternoon: 'Not available' },
-  { date: 'Jan 14', day: 'Wed', morning: 'Not available',  afternoon: 'Drift session' },
-  { date: 'Jan 19', day: 'Mon', morning: 'Not available',  afternoon: 'Drift session' },
-  { date: 'Jan 20', day: 'Tue', morning: 'Drift session',  afternoon: 'Not available' },
+  { date: 'Feb 6',  day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Feb 7',  day: 'Sat', morning: 'Drift session',  afternoon: 'Not available' },
+  { date: 'Feb 9',  day: 'Mon', morning: 'Not available',  afternoon: 'Drift session' },
+  { date: 'Feb 13', day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Feb 24', day: 'Tue', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Feb 25', day: 'Wed', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Feb 28', day: 'Sat', morning: 'Drift session',  afternoon: 'Drift session' },
 ]
 
 export const cars = [

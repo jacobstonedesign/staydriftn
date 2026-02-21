@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 export default function Hero() {
   return (
-    <section className="relative h-[941px] flex items-center justify-center">
+    <section className="relative h-screen flex items-center justify-center pt-[80px]">
       {/* Background — looping video */}
       <div className="absolute inset-0 overflow-hidden">
         <video
@@ -42,8 +42,8 @@ export default function Hero() {
           className="font-black italic uppercase text-white leading-none mb-6"
           style={{
             fontFamily: 'var(--font-heading)',
-            fontSize: 'clamp(3rem, 11vw, 148px)',
-            letterSpacing: '7.44px',
+            fontSize: 'clamp(3.5rem, 11vw, 148px)',
+            letterSpacing: 'clamp(1px, 0.5vw, 7.44px)',
             textShadow: '0px 4px 0px black',
           }}
         >
@@ -91,10 +91,13 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 animate-bounce" style={{ zIndex: 6 }}>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M7 10l5 5 5-5" />
-        </svg>
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1" style={{ zIndex: 6 }}>
+        <span className="text-white/60 uppercase tracking-[3px]" style={{ fontFamily: 'var(--font-body)', fontSize: '10px' }}>SCROLL</span>
+        <div className="text-white/70 animate-bounce">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <path d="M7 10l5 5 5-5" />
+          </svg>
+        </div>
       </div>
     </section>
   )

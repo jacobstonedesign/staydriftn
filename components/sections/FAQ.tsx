@@ -22,7 +22,7 @@ export default function FAQ() {
         <div className="text-center mb-14">
           <h2
             className="font-black italic uppercase text-black leading-none mb-4"
-            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.5rem, 5vw, 64px)', letterSpacing: '3.6px' }}
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.2rem, 6vw, 64px)', letterSpacing: '3.6px' }}
           >
             Frequently Asked Questions
           </h2>

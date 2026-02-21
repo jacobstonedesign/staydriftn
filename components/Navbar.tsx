@@ -100,33 +100,57 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[rgba(10,10,10,0.98)] border-t border-gray-800 px-6 py-6 flex flex-col gap-4">
-          {[
-            ['#experiences', 'Experiences'],
-            ['#pricing', 'Pricing'],
-            ['#schedule', 'Schedule'],
-            ['#rentals', 'Rentals'],
-            ['#tuition', 'Tuition'],
-            ['#faq', 'FAQ'],
-            ['#contact', 'Contact'],
-          ].map(([href, label]) => (
+        <div className="lg:hidden bg-[#0a0a0a] px-8 py-8 flex flex-col">
+          {/* Cyan accent bar */}
+          <div className="mb-6 w-10 h-[3px] bg-[#00d9ff]" />
+
+          {/* Nav links */}
+          <div className="flex flex-col">
+            {[
+              ['#experiences', 'Experiences'],
+              ['#pricing', 'Pricing'],
+              ['#schedule', 'Schedule'],
+              ['#rentals', 'Rentals'],
+              ['#tuition', 'Tuition'],
+              ['#faq', 'FAQ'],
+              ['#contact', 'Contact'],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setMobileOpen(false)}
+                className="group flex items-center gap-3 py-3 border-b border-white/5 hover:text-[#00d9ff] transition-colors"
+                style={{ fontFamily: 'var(--font-heading)', fontWeight: 900, fontStyle: 'italic', fontSize: '30px', letterSpacing: '1px', textTransform: 'uppercase', color: '#ffffff' }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00d9ff] flex-shrink-0 opacity-40 group-hover:opacity-100 transition-opacity" />
+                {label}
+              </a>
+            ))}
+          </div>
+
+          {/* Bottom actions */}
+          <div className="mt-8 flex flex-col gap-3">
             <a
-              key={href}
-              href={href}
+              href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="text-white text-lg font-bold uppercase tracking-wider hover:text-[#00d9ff] transition-colors"
-              style={{ fontFamily: 'var(--font-body)' }}
+              className="btn-cyan-glow flex items-center justify-center w-full"
+              style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '15px', height: '52px' }}
             >
-              {label}
+              BOOK NOW
+              <img src="/icons/icon-arrow.svg" alt="" className="w-4 h-4 ml-2" />
             </a>
-          ))}
-          <a
-            href="#contact"
-            onClick={() => setMobileOpen(false)}
-            className="btn-white px-6 py-2 text-center text-sm mt-2"
-          >
-            BOOK NOW
-          </a>
+            <a
+              href="https://instagram.com/staydriftn_rentals"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-center gap-2 py-3 text-white/50 hover:text-white transition-colors"
+              style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 500 }}
+            >
+              <img src="/icons/icon-instagram.svg" alt="" width={16} height={16} />
+              @staydriftn_rentals
+            </a>
+          </div>
         </div>
       )}
     </nav>

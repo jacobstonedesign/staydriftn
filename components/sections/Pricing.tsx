@@ -16,7 +16,7 @@ export default function Pricing() {
         <div className="text-center mb-16">
           <h2
             className="font-black italic uppercase text-black mb-4 leading-none"
-            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.5rem, 6vw, 72px)', letterSpacing: '3.6px' }}
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.8rem, 8vw, 72px)', letterSpacing: '3.6px' }}
           >
             Pricing
           </h2>
@@ -47,7 +47,7 @@ export default function Pricing() {
                   className="font-black uppercase leading-tight"
                   style={{
                     fontFamily: 'var(--font-heading)',
-                    fontSize: 'clamp(1.6rem, 3vw, 44px)',
+                    fontSize: 'clamp(1.8rem, 5vw, 44px)',
                     letterSpacing: '0.5px',
                     lineHeight: '1.1',
                     color: '#000000',
@@ -69,7 +69,7 @@ export default function Pricing() {
               </div>
 
               {/* Price boxes */}
-              <div className="px-6 flex gap-3 mb-5">
+              <div className="px-6 flex flex-col sm:flex-row gap-3 mb-5">
                 {/* Standard */}
                 <div
                   className="flex flex-col gap-4 p-5 rounded-[10px]"
@@ -90,7 +90,7 @@ export default function Pricing() {
                     )}
                     <p
                       className="font-black leading-none"
-                      style={{ fontFamily: 'var(--font-heading)', fontSize: '42px', letterSpacing: '0.5px', color: '#000000' }}
+                      style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 8vw, 42px)', letterSpacing: '0.5px', color: '#000000' }}
                     >
                       {plan.standard.price}
                     </p>
@@ -144,7 +144,7 @@ export default function Pricing() {
                       </p>
                       <p
                         className="font-black leading-none"
-                        style={{ fontFamily: 'var(--font-heading)', fontSize: '42px', letterSpacing: '0.5px', color: '#000000' }}
+                        style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 8vw, 42px)', letterSpacing: '0.5px', color: '#000000' }}
                       >
                         {plan.group.price}
                       </p>

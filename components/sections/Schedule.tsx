@@ -17,10 +17,16 @@ export default function Schedule() {
         <div className="text-center mb-12">
           <h2
             className="font-black italic uppercase text-black leading-none"
-            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 5vw, 56px)', letterSpacing: '3.6px' }}
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.4rem, 7vw, 56px)', letterSpacing: '3.6px' }}
           >
-            Drift Schedule (January)
+            Drift Schedule (February)
           </h2>
+        </div>
+
+        {/* Mobile scroll hint */}
+        <div className="md:hidden flex items-center justify-end gap-1 mb-2">
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'rgba(0,0,0,0.45)' }}>Swipe to see full schedule</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.45)" strokeWidth="2" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </div>
 
         {/* Table — horizontally scrollable on mobile */}
@@ -35,10 +41,10 @@ export default function Schedule() {
               <div className="px-3 py-3 flex items-center flex-shrink-0" style={{ width: 100 }}>
                 <span className="font-bold text-black uppercase" style={{ fontFamily: 'var(--font-body)', fontSize: '12px', letterSpacing: '1px' }}>DAY</span>
               </div>
-              <div className="px-3 py-3 flex items-center flex-1">
+              <div className="px-3 py-3 flex items-center justify-center flex-1">
                 <span className="font-bold text-black uppercase" style={{ fontFamily: 'var(--font-body)', fontSize: '12px', letterSpacing: '1px' }}>MORNING (9AM)</span>
               </div>
-              <div className="px-3 py-3 flex items-center flex-1">
+              <div className="px-3 py-3 flex items-center justify-center flex-1">
                 <span className="font-bold text-black uppercase" style={{ fontFamily: 'var(--font-body)', fontSize: '12px', letterSpacing: '1px' }}>AFTERNOON (1PM)</span>
               </div>
             </div>

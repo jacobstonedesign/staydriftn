@@ -25,7 +25,7 @@ export default function Tuition() {
       >
         <h2
           className="font-black italic uppercase text-white leading-none mb-6"
-          style={{ fontFamily: 'var(--font-heading)', fontSize: '72px', letterSpacing: '3.6px' }}
+          style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.8rem, 8vw, 72px)', letterSpacing: '3.6px' }}
         >
           1:1 TUITION
         </h2>
