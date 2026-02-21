@@ -12,14 +12,10 @@ export default function FAQ() {
       <div className="absolute top-0 left-0 pointer-events-none" style={{ zIndex: 1 }}>
         <img src="/images/faq-corner-tl.svg" alt="" style={{ display: 'block' }} />
       </div>
-      {/* Bottom-right badge */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/faq-corner-btn.png"
-        alt=""
-        className="absolute bottom-5 right-5 pointer-events-none"
-        style={{ width: 72, height: 72, objectFit: 'contain' }}
-      />
+      {/* Bottom-right decoration */}
+      <div className="absolute bottom-0 right-0 pointer-events-none" style={{ zIndex: 2 }}>
+        <img src="/images/hero-corner-br.svg" alt="" style={{ display: 'block' }} />
+      </div>
 
       <div className="max-w-3xl mx-auto relative">
         {/* Header */}
