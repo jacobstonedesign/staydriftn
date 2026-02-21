@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-8">
 
         {/* Main row */}
-        <div className="py-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+        <div className="py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
 
           {/* Left — Big hashtag, left-aligns with copyright below */}
           <div>

@@ -2,16 +2,18 @@ import Image from 'next/image'
 
 export default function Hero() {
   return (
-    <section className="relative h-[941px] overflow-hidden flex items-center justify-center">
-      {/* Background — silver GT86 on track */}
-      <div className="absolute inset-0">
-        <Image
-          src="/images/hero-bg2.png"
-          alt=""
-          fill
-          className="object-cover"
-          priority
-        />
+    <section className="relative h-[941px] flex items-center justify-center">
+      {/* Background — looping video */}
+      <div className="absolute inset-0 overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/videos/hero-bg.mp4" type="video/mp4" />
+        </video>
         <div
           className="absolute inset-0"
           style={{ background: 'linear-gradient(30.95deg, rgba(0,217,255,0.08) 0%, rgba(0,0,0,0) 50%, rgba(255,105,180,0.08) 100%)' }}
@@ -75,7 +77,7 @@ export default function Hero() {
       {/* SD sticker — bottom right */}
       <div
         className="absolute pointer-events-none hidden lg:block"
-        style={{ right: '120px', bottom: '90px', zIndex: 6 }}
+        style={{ right: '20px', bottom: '90px', zIndex: 6 }}
       >
         <div style={{ transform: 'rotate(3.34deg)' }}>
           <Image
