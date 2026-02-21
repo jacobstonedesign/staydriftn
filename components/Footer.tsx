@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-8">
 
         {/* Main row */}
-        <div className="py-10 flex flex-col md:flex-row items-end justify-between gap-8">
+        <div className="py-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
 
           {/* Left — Big hashtag, left-aligns with copyright below */}
           <div>
@@ -28,42 +28,36 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Right — 3 logos, equally spaced, right edge flush with container */}
-          <div className="flex items-end justify-between gap-0 flex-shrink-0" style={{ width: 480 }}>
+          {/* Right — 3 logos */}
+          <div className="flex items-end gap-8 flex-shrink-0">
             {/* STAYDRIFTN RENTALS logo */}
-            <div className="flex flex-col items-center justify-end" style={{ flex: 1 }}>
-              <div className="relative" style={{ width: '150px', height: '95px' }}>
-                <Image
-                  src="/images/footer-logo.png"
-                  alt="STAYDRIFTN Rentals"
-                  fill
-                  className="object-contain object-bottom"
-                />
-              </div>
+            <div className="relative flex-shrink-0" style={{ width: '150px', height: '95px' }}>
+              <Image
+                src="/images/footer-logo.png"
+                alt="STAYDRIFTN Rentals"
+                fill
+                className="object-contain object-bottom"
+              />
             </div>
 
             {/* SD circular sticker */}
-            <div className="flex flex-col items-center justify-end" style={{ flex: 1 }}>
-              <div className="relative" style={{ width: '88px', height: '90px', transform: 'rotate(3.34deg)' }}>
-                <Image
-                  src="/images/footer-sticker.png"
-                  alt="STAYDRIFTN"
-                  fill
-                  className="object-contain"
-                />
-              </div>
+            <div className="relative flex-shrink-0" style={{ width: '88px', height: '90px', transform: 'rotate(3.34deg)' }}>
+              <Image
+                src="/images/footer-sticker.png"
+                alt="STAYDRIFTN"
+                fill
+                className="object-contain"
+              />
             </div>
 
             {/* Partner logo (Ishikawa Kaitai) */}
-            <div className="flex flex-col items-end justify-end" style={{ flex: 1 }}>
-              <div className="relative" style={{ width: '160px', height: '70px' }}>
-                <Image
-                  src="/images/footer-partner.png"
-                  alt="Ishikawa Kaitai"
-                  fill
-                  className="object-contain object-bottom object-right"
-                />
-              </div>
+            <div className="relative flex-shrink-0" style={{ width: '140px', height: '70px' }}>
+              <Image
+                src="/images/footer-partner.png"
+                alt="Ishikawa Kaitai"
+                fill
+                className="object-contain object-bottom object-left"
+              />
             </div>
           </div>
         </div>

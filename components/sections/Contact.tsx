@@ -37,10 +37,10 @@ export default function Contact() {
   const inputClass = "w-full rounded-lg px-4 focus:outline-none focus:ring-2 focus:ring-[#00d9ff] transition-all text-sm"
   const inputStyle: React.CSSProperties = {
     fontFamily: 'var(--font-body)',
-    border: '1px solid rgba(255,255,255,0.15)',
+    border: '1px solid rgba(0,0,0,0.15)',
     height: '42px',
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    color: '#ffffff',
+    backgroundColor: '#ffffff',
+    color: '#000000',
   }
 
   return (

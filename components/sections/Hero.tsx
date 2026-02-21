@@ -25,13 +25,13 @@ export default function Hero() {
       />
 
       {/* Top-left racing stripe */}
-      <div className="absolute top-0 left-0 w-full pointer-events-none" style={{ zIndex: 5 }}>
-        <img src="/images/hero-corner-tl.svg" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+      <div className="absolute top-0 left-0 pointer-events-none" style={{ zIndex: 5 }}>
+        <img src="/images/hero-corner-tl.svg" alt="" style={{ display: 'block' }} />
       </div>
 
       {/* Bottom-right racing stripe */}
-      <div className="absolute bottom-0 right-0 w-full pointer-events-none" style={{ zIndex: 5 }}>
-        <img src="/images/hero-corner-br.svg" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+      <div className="absolute bottom-0 right-0 pointer-events-none" style={{ zIndex: 5 }}>
+        <img src="/images/hero-corner-br.svg" alt="" style={{ display: 'block' }} />
       </div>
 
       {/* Content */}

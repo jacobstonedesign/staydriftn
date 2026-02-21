@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { cars } from '@/lib/data'
 
 export default function CarRentals() {
@@ -42,12 +41,12 @@ export default function CarRentals() {
               }}
             >
               {/* Car image */}
-              <div className="relative overflow-hidden" style={{ height: '220px' }}>
-                <Image
+              <div className="overflow-hidden" style={{ height: '220px' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={car.image}
                   alt={car.name}
-                  fill
-                  className="object-cover"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
               </div>
 

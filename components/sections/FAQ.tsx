@@ -9,25 +9,13 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="bg-white relative overflow-hidden py-20 px-4">
-      {/* Top-left Figma corner graphic */}
-      <div className="absolute top-0 left-0 pointer-events-none" style={{ width: 260, height: 120 }}>
-        <Image
-          src="/images/faq-corner-outer.png"
-          unoptimized
-          alt=""
-          fill
-          className="object-cover object-left-top"
-        />
+      {/* Top-left decoration */}
+      <div className="absolute top-0 left-0 pointer-events-none" style={{ zIndex: 1 }}>
+        <img src="/images/faq-corner-tl.svg" alt="" style={{ display: 'block' }} />
       </div>
-      {/* Bottom-right Figma corner graphic (mirrored) */}
-      <div className="absolute bottom-0 right-0 pointer-events-none" style={{ width: 260, height: 120, transform: 'rotate(180deg)' }}>
-        <Image
-          src="/images/faq-corner-outer.png"
-          unoptimized
-          alt=""
-          fill
-          className="object-cover object-left-top"
-        />
+      {/* Top-right decoration */}
+      <div className="absolute top-0 right-0 pointer-events-none" style={{ zIndex: 1 }}>
+        <img src="/images/faq-corner-tr.svg" alt="" style={{ display: 'block' }} />
       </div>
       {/* Bottom-right badge */}
       <div className="absolute bottom-5 right-5 pointer-events-none" style={{ width: 72, height: 72 }}>
@@ -44,8 +32,8 @@ export default function FAQ() {
         {/* Header */}
         <div className="text-center mb-14">
           <h2
-            className="font-black italic uppercase text-black leading-none mb-4 whitespace-nowrap"
-            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.8rem, 5.5vw, 64px)', letterSpacing: '3.6px' }}
+            className="font-black italic uppercase text-black leading-none mb-4"
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.5rem, 5vw, 64px)', letterSpacing: '3.6px' }}
           >
             Frequently Asked Questions
           </h2>
