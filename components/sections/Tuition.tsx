@@ -1,54 +1,62 @@
+import Image from 'next/image'
+
 export default function Tuition() {
   return (
     <section
       id="tuition"
-      className="relative min-h-[500px] flex items-center justify-center overflow-hidden"
+      className="relative overflow-hidden flex items-center justify-center"
+      style={{ minHeight: '715px' }}
     >
-      {/* Background fallback */}
-      <div className="absolute inset-0 bg-zinc-900" />
-
-      {/* Background image overlay attempt */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/tuition-bg.jpg')" }}
-      />
-
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/60" />
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/tuition-bg.png"
+          alt=""
+          fill
+          className="object-cover"
+        />
+        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(13,13,13,0.5)' }} />
+      </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-3xl mx-auto py-20">
-        <p
-          className="text-[#00E5FF] text-sm uppercase tracking-widest font-bold mb-4"
-          style={{ fontFamily: 'var(--font-heading)' }}
-        >
-          Private Coaching
-        </p>
+      <div
+        className="relative z-10 text-center px-4 py-20"
+        style={{ maxWidth: '784px' }}
+      >
         <h2
-          className="text-5xl sm:text-6xl font-black italic uppercase text-white mb-6 leading-tight"
-          style={{ fontFamily: 'var(--font-heading)' }}
+          className="font-black italic uppercase text-white leading-none mb-6"
+          style={{ fontFamily: 'var(--font-heading)', fontSize: '72px', letterSpacing: '3.6px' }}
         >
           1:1 TUITION
         </h2>
         <p
-          className="text-gray-300 text-lg leading-relaxed mb-8 max-w-2xl mx-auto"
-          style={{ fontFamily: 'var(--font-body)' }}
+          className="font-medium mb-8"
+          style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: '16px',
+            lineHeight: '26px',
+            color: '#ffffff',
+          }}
         >
-          Get one-on-one instruction tailored entirely to your goals. Whether you want to master a specific technique or fast-track your progression, our dedicated sessions give you the focused attention you need to level up faster.
+          Got your own car and want to level up your driving skills and build confidence behind the wheel? Have a professional instructor provide direct actionable feedback and tuition from inside and outside the car.
         </p>
-        <p
-          className="text-[#00E5FF] text-3xl font-black italic uppercase mb-8"
-          style={{ fontFamily: 'var(--font-heading)' }}
-        >
-          FROM ¥30,000
-        </p>
-        <a
-          href="#contact"
-          className="btn-outline inline-block px-10 py-4 text-lg uppercase tracking-wider"
-          style={{ fontFamily: 'var(--font-heading)' }}
-        >
-          REQUEST BOOKING →
-        </a>
+
+        <div className="flex flex-col items-center gap-6">
+          <p
+            className="font-black italic uppercase text-white"
+            style={{ fontFamily: 'var(--font-heading)', fontSize: '32px', letterSpacing: '3.6px' }}
+          >
+            FROM ¥30,000
+          </p>
+          <a
+            href="#contact"
+            className="btn-cyan-glow inline-flex"
+            style={{ width: '260px', height: '52px', fontSize: '15px', fontFamily: 'var(--font-body)' }}
+          >
+            REQUEST BOOKING
+            <img src="/icons/icon-arrow.svg" alt="" className="w-4 h-4 ml-2" />
+          </a>
+        </div>
       </div>
     </section>
   )

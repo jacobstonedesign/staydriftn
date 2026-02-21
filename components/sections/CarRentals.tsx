@@ -3,30 +3,46 @@ import { cars } from '@/lib/data'
 
 export default function CarRentals() {
   return (
-    <section id="rentals" className="dot-grid py-20 px-4">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="rentals"
+      className="py-20 px-4"
+      style={{
+        backgroundColor: '#ffffff',
+        backgroundImage: 'linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px)',
+        backgroundSize: '40px 40px',
+      }}
+    >
+      <div className="max-w-[1440px] mx-auto px-4 lg:px-16">
         {/* Header */}
         <div className="text-center mb-14">
-          <h2 className="section-title text-4xl sm:text-5xl text-black mb-3">
+          <h2
+            className="font-black italic uppercase text-black leading-none mb-4"
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.5rem, 6vw, 64px)', letterSpacing: '3.6px' }}
+          >
             Drift Car Rentals
           </h2>
           <p
-            className="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed"
-            style={{ fontFamily: 'var(--font-body)' }}
+            className="max-w-[700px] mx-auto font-medium"
+            style={{ fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: '24px', color: '#000000' }}
           >
-            Already have your licence? Rent one of our drift-prepped machines and take to the track on your own terms.
+            Choose a drift-ready car for track time or competition use. Maintained, prepped, and inspected before each booking. Availability is limited, so book in advance.
           </p>
         </div>
 
-        {/* Cards */}
+        {/* Cards — 3 columns desktop, 1 column mobile */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {cars.map((car) => (
             <div
               key={car.name}
-              className="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col"
+              className="relative overflow-hidden flex flex-col"
+              style={{
+                backgroundColor: '#ffffff',
+                border: '2px solid rgba(0,0,0,0.8)',
+                borderRadius: '14px',
+              }}
             >
               {/* Car image */}
-              <div className="relative aspect-video bg-gray-200">
+              <div className="relative overflow-hidden" style={{ height: '220px' }}>
                 <Image
                   src={car.image}
                   alt={car.name}
@@ -35,36 +51,53 @@ export default function CarRentals() {
                 />
               </div>
 
-              {/* Card content */}
-              <div className="p-6 flex flex-col flex-1">
+              {/* Car name */}
+              <div className="px-6 pt-4">
                 <h3
-                  className="text-xl font-black italic uppercase text-black mb-4"
-                  style={{ fontFamily: 'var(--font-heading)' }}
+                  className="font-black uppercase leading-none whitespace-nowrap"
+                  style={{
+                    fontFamily: 'var(--font-heading)',
+                    fontSize: '36px',
+                    letterSpacing: '0.5px',
+                    color: '#000000',
+                  }}
                 >
                   {car.name}
                 </h3>
+              </div>
 
-                {/* Specs */}
-                <ul className="space-y-2 flex-1 mb-6">
-                  {car.specs.map((spec, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-2 text-sm text-gray-600"
-                      style={{ fontFamily: 'var(--font-body)' }}
+              {/* Specs */}
+              <div className="px-6 pt-3 flex flex-col gap-2 flex-1">
+                {car.specs.map((spec, i) => (
+                  <div key={i} className="flex items-start gap-2">
+                    <img src="/icons/icon-check.svg" alt="" className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                    <span
+                      style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.7)', lineHeight: '22px' }}
                     >
-                      <span className="text-gray-400 mt-0.5 flex-shrink-0">✓</span>
-                      <span>{spec}</span>
-                    </li>
-                  ))}
-                </ul>
+                      {spec}
+                    </span>
+                  </div>
+                ))}
+              </div>
 
-                {/* CTA */}
+              {/* CTA */}
+              <div className="px-6 pb-5 pt-4">
                 <a
                   href="#contact"
-                  className="btn-green block text-center py-3 px-6 uppercase tracking-wider text-sm"
-                  style={{ fontFamily: 'var(--font-heading)' }}
+                  className="flex items-center justify-center gap-2 w-full"
+                  style={{
+                    backgroundColor: '#69fd45',
+                    color: '#000000',
+                    fontFamily: 'var(--font-body)',
+                    fontWeight: 700,
+                    fontSize: '14px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(105,253,69,0.5)',
+                    height: '44px',
+                  }}
                 >
-                  MAKE A RESERVATION →
+                  MAKE A RESERVATION
+                  <img src="/icons/icon-arrow.svg" alt="" className="w-4 h-4" />
                 </a>
               </div>
             </div>

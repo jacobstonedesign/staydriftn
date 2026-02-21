@@ -2,100 +2,168 @@ import { pricing } from '@/lib/data'
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="dot-grid py-20 px-4">
-      <div className="max-w-5xl mx-auto">
+    <section
+      id="pricing"
+      className="py-20 px-4"
+      style={{
+        backgroundColor: '#ffffff',
+        backgroundImage: 'linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px)',
+        backgroundSize: '40px 40px',
+      }}
+    >
+      <div className="max-w-[1440px] mx-auto px-4 lg:px-16">
         {/* Header */}
-        <div className="text-center mb-14">
-          <h2 className="section-title text-4xl sm:text-5xl text-black mb-3">
+        <div className="text-center mb-16">
+          <h2
+            className="font-black italic uppercase text-black mb-4 leading-none"
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.5rem, 6vw, 72px)', letterSpacing: '3.6px' }}
+          >
             Pricing
           </h2>
-          <p className="text-gray-500 text-lg" style={{ fontFamily: 'var(--font-body)' }}>
+          <p className="text-black text-base" style={{ fontFamily: 'var(--font-body)' }}>
             All-inclusive 3 hour sessions
           </p>
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="flex justify-center gap-8 flex-wrap">
           {pricing.map((plan, index) => (
             <div
               key={index}
-              className="bg-white border border-gray-200 rounded-2xl p-8 flex flex-col"
+              className="flex flex-col overflow-hidden"
+              style={{
+                backgroundColor: '#ffffff',
+                border: '2px solid rgba(0,0,0,0.8)',
+                borderRadius: '14px',
+                width: '620px',
+                minWidth: '300px',
+                flex: '1 1 300px',
+                maxWidth: '660px',
+              }}
             >
-              <h3
-                className="text-xl font-black italic uppercase text-black mb-2 leading-tight"
-                style={{ fontFamily: 'var(--font-heading)' }}
-              >
-                {plan.title}
-              </h3>
-              <p
-                className="text-gray-500 text-sm mb-6 leading-relaxed"
-                style={{ fontFamily: 'var(--font-body)' }}
-              >
-                {plan.description}
-              </p>
+              {/* Card title */}
+              <div className="px-6 pt-7 pb-3">
+                <h3
+                  className="font-black uppercase leading-tight"
+                  style={{
+                    fontFamily: 'var(--font-heading)',
+                    fontSize: 'clamp(1.6rem, 3vw, 44px)',
+                    letterSpacing: '0.5px',
+                    lineHeight: '1.1',
+                    color: '#000000',
+                  }}
+                >
+                  {plan.title}
+                </h3>
+                <p
+                  className="mt-2"
+                  style={{
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '15px',
+                    lineHeight: '24px',
+                    color: 'rgba(0,0,0,0.65)',
+                  }}
+                >
+                  {plan.description}
+                </p>
+              </div>
 
               {/* Price boxes */}
-              <div className={`grid gap-4 mb-6 ${plan.group ? 'grid-cols-2' : 'grid-cols-1'}`}>
+              <div className="px-6 flex gap-3 mb-5">
                 {/* Standard */}
-                <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
-                  <p
-                    className="text-xs uppercase tracking-wider text-gray-400 mb-1"
-                    style={{ fontFamily: 'var(--font-heading)' }}
-                  >
-                    Standard
-                  </p>
-                  <p
-                    className="text-3xl font-black text-black mb-1"
-                    style={{ fontFamily: 'var(--font-heading)' }}
-                  >
-                    {plan.standard.price}
-                  </p>
-                  <p className="text-xs text-gray-400 mb-3" style={{ fontFamily: 'var(--font-body)' }}>
-                    per person
-                  </p>
-                  <div className="space-y-1 text-xs text-gray-500" style={{ fontFamily: 'var(--font-body)' }}>
-                    <div className="flex justify-between">
-                      <span>Deposit</span>
-                      <span className="font-semibold text-black">{plan.standard.deposit}</span>
+                <div
+                  className="flex flex-col gap-4 p-5 rounded-[10px]"
+                  style={{
+                    backgroundColor: '#f8fafc',
+                    border: '1px solid rgba(0,0,0,0.1)',
+                    flex: '1',
+                  }}
+                >
+                  <div className="flex flex-col gap-2">
+                    {plan.group && (
+                      <p
+                        className="font-bold tracking-[1px]"
+                        style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'rgba(0,0,0,0.6)', textTransform: 'uppercase' }}
+                      >
+                        STANDARD
+                      </p>
+                    )}
+                    <p
+                      className="font-black leading-none"
+                      style={{ fontFamily: 'var(--font-heading)', fontSize: '42px', letterSpacing: '0.5px', color: '#000000' }}
+                    >
+                      {plan.standard.price}
+                    </p>
+                    <p
+                      className="font-semibold"
+                      style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.6)' }}
+                    >
+                      per person
+                    </p>
+                  </div>
+                  <hr className="border-gray-200" />
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex justify-between items-center">
+                      <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.6)', fontWeight: 500 }}>Deposit</span>
+                      <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 800, color: '#000000', letterSpacing: '0.5px' }}>{plan.standard.deposit}</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Balance</span>
-                      <span className="font-semibold text-black">{plan.standard.balance}</span>
+                    <div className="flex justify-between items-center">
+                      <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.6)', fontWeight: 500 }}>Balance</span>
+                      <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 800, color: '#000000', letterSpacing: '0.5px' }}>{plan.standard.balance}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Group rate */}
                 {plan.group && (
-                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-100 relative">
+                  <div
+                    className="relative flex flex-col gap-4 p-5 rounded-[10px]"
+                    style={{
+                      backgroundColor: 'rgba(0,217,255,0.08)',
+                      border: '1px solid rgba(0,217,255,0.25)',
+                      flex: '1',
+                    }}
+                  >
+                    {/* Discount badge */}
                     <span
-                      className="absolute top-3 right-3 bg-black text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide"
+                      className="absolute -top-3 right-4 text-white text-xs font-bold px-3 py-1 rounded-[5px]"
+                      style={{
+                        backgroundColor: '#000000',
+                        fontFamily: 'var(--font-body)',
+                        boxShadow: '0px 4px 8px rgba(0,0,0,0.2)',
+                      }}
                     >
-                      Discount
+                      DISCOUNT
                     </span>
-                    <p
-                      className="text-xs uppercase tracking-wider text-gray-400 mb-1"
-                      style={{ fontFamily: 'var(--font-heading)' }}
-                    >
-                      Group Rate
-                    </p>
-                    <p
-                      className="text-3xl font-black text-black mb-1"
-                      style={{ fontFamily: 'var(--font-heading)' }}
-                    >
-                      {plan.group.price}
-                    </p>
-                    <p className="text-xs text-gray-400 mb-3" style={{ fontFamily: 'var(--font-body)' }}>
-                      {plan.group.label}
-                    </p>
-                    <div className="space-y-1 text-xs text-gray-500" style={{ fontFamily: 'var(--font-body)' }}>
-                      <div className="flex justify-between">
-                        <span>Deposit</span>
-                        <span className="font-semibold text-black">{plan.group.deposit}</span>
+                    <div className="flex flex-col gap-2">
+                      <p
+                        className="font-bold tracking-[1px]"
+                        style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'rgba(0,0,0,0.6)', textTransform: 'uppercase' }}
+                      >
+                        GROUP RATE
+                      </p>
+                      <p
+                        className="font-black leading-none"
+                        style={{ fontFamily: 'var(--font-heading)', fontSize: '42px', letterSpacing: '0.5px', color: '#000000' }}
+                      >
+                        {plan.group.price}
+                      </p>
+                      <p
+                        className="font-semibold"
+                        style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.6)' }}
+                      >
+                        {plan.group.label}
+                      </p>
+                    </div>
+                    <hr style={{ borderColor: 'rgba(0,217,255,0.3)' }} />
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex justify-between items-center">
+                        <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.6)', fontWeight: 500 }}>Deposit</span>
+                        <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 800, color: '#000000', letterSpacing: '0.5px' }}>{plan.group.deposit}</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span>Balance</span>
-                        <span className="font-semibold text-black">{plan.group.balance}</span>
+                      <div className="flex justify-between items-center">
+                        <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.6)', fontWeight: 500 }}>Balance</span>
+                        <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 800, color: '#000000', letterSpacing: '0.5px' }}>{plan.group.balance}</span>
                       </div>
                     </div>
                   </div>
@@ -103,34 +171,47 @@ export default function Pricing() {
               </div>
 
               {/* What's included */}
-              <div className="mb-8 flex-1">
+              <div className="px-6 mb-5 flex-1">
                 <p
-                  className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3"
-                  style={{ fontFamily: 'var(--font-heading)' }}
+                  className="font-extrabold mb-3"
+                  style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'rgba(0,0,0,0.7)', textTransform: 'uppercase', letterSpacing: '1px' }}
                 >
-                  What&apos;s Included
+                  WHAT&apos;S INCLUDED
                 </p>
-                <ul className="checkmark-list space-y-2">
+                <ul className="flex flex-col gap-2">
                   {plan.includes.map((item, i) => (
-                    <li
-                      key={i}
-                      className="text-sm text-gray-600"
-                      style={{ fontFamily: 'var(--font-body)' }}
-                    >
-                      {item}
+                    <li key={i} className="flex items-start gap-2">
+                      <img src="/icons/icon-check.svg" alt="" className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                      <span
+                        style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.7)', lineHeight: '22px' }}
+                      >
+                        {item}
+                      </span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               {/* CTA */}
-              <a
-                href="#contact"
-                className="btn-cyan block text-center py-3 px-6 uppercase tracking-wider text-sm"
-                style={{ fontFamily: 'var(--font-heading)' }}
-              >
-                BOOK NOW →
-              </a>
+              <div className="px-6 pb-6">
+                <a
+                  href="#contact"
+                  className="flex items-center justify-center gap-2 w-full"
+                  style={{
+                    backgroundColor: '#00d9ff',
+                    color: '#000000',
+                    fontFamily: 'var(--font-body)',
+                    fontWeight: 700,
+                    fontSize: '15px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(0,217,255,0.5)',
+                    height: '44px',
+                  }}
+                >
+                  BOOK NOW
+                  <img src="/icons/icon-arrow.svg" alt="" className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           ))}
         </div>

@@ -1,48 +1,43 @@
 export default function CtaBanner() {
   return (
-    <section className="bg-black relative overflow-hidden py-24 text-center">
-      {/* Paint-stroke background effect */}
+    <section className="relative overflow-hidden py-28 text-center bg-black">
+      {/* Tiled skid-mark pattern */}
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: `
-            radial-gradient(ellipse at 20% 50%, rgba(0, 229, 255, 0.08) 0%, transparent 60%),
-            radial-gradient(ellipse at 80% 50%, rgba(57, 255, 20, 0.05) 0%, transparent 60%)
-          `,
+          backgroundImage: "url('/images/cta-pattern.png')",
+          backgroundRepeat: 'repeat',
+          backgroundSize: '305px 305px',
         }}
       />
 
-      {/* Diagonal stripe accents */}
+      {/* Subtle dark vignette so text pops */}
       <div
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: 'repeating-linear-gradient(-45deg, #00E5FF 0, #00E5FF 1px, transparent 0, transparent 40px)',
-        }}
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.45) 100%)' }}
       />
-
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/70" />
 
       {/* Content */}
       <div className="relative z-10 px-4">
         <h2
-          className="text-5xl sm:text-7xl font-black italic uppercase text-white mb-4 leading-tight"
-          style={{ fontFamily: 'var(--font-heading)' }}
+          className="font-black italic uppercase text-white mb-4 leading-none"
+          style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.5rem, 7vw, 80px)', letterSpacing: '3.6px' }}
         >
           READY TO DRIFT?
         </h2>
         <p
-          className="text-gray-400 text-lg mb-10"
-          style={{ fontFamily: 'var(--font-body)' }}
+          className="text-white mb-10 font-medium"
+          style={{ fontFamily: 'var(--font-body)', fontSize: '16px', opacity: 0.9 }}
         >
           Book your experience or rental today.
         </p>
         <a
           href="#contact"
-          className="btn-cyan inline-block px-10 py-4 text-xl uppercase tracking-wider"
-          style={{ fontFamily: 'var(--font-heading)' }}
+          className="btn-cyan-glow inline-flex"
+          style={{ fontFamily: 'var(--font-body)', height: '56px', width: '260px', fontSize: '16px' }}
         >
-          BOOK NOW →
+          BOOK NOW
+          <img src="/icons/icon-arrow.svg" alt="" className="w-4 h-4 ml-2" />
         </a>
       </div>
     </section>

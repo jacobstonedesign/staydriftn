@@ -94,7 +94,7 @@ export const schedule = [
 export const cars = [
   {
     name: 'NISSAN 350Z',
-    image: '/images/nissan350z.jpg',
+    image: '/images/nissan-350z.png',
     specs: [
       'Manual transmission',
       'Drift-prepped and track-ready',
@@ -103,7 +103,7 @@ export const cars = [
   },
   {
     name: 'TOYOTA GT86',
-    image: '/images/gt86.jpg',
+    image: '/images/gt86.png',
     specs: [
       'Manual transmission',
       'Drift-prepped and track-ready',
@@ -112,7 +112,7 @@ export const cars = [
   },
   {
     name: 'NISSAN SKYLINE',
-    image: '/images/skyline.jpg',
+    image: '/images/skyline.png',
     specs: [
       'Automatic transmission',
       'Drift-prepped and track-ready',
@@ -125,10 +125,6 @@ export const faqs = [
   {
     question: 'Do I need prior drifting experience?',
     answer: 'No prior experience is required for our Drift Experience or School LVL 1 sessions. Our instructors will guide you through everything from the basics, and the automatic drift car makes it easy to focus on technique.',
-  },
-  {
-    question: 'Do I need a driving license?',
-    answer: 'Yes, a valid driving license is required to participate in any of our driving sessions. Please bring your license on the day.',
   },
   {
     question: "What's included in the drift experience package?",
@@ -144,7 +140,7 @@ export const faqs = [
   },
   {
     question: 'What should I bring to my session?',
-    answer: 'Bring your driving license, comfortable clothing and closed-toe shoes, and your excitement! Everything else — including helmet and tyres — is provided.',
+    answer: 'Bring comfortable clothing with long sleeves and closed-toe shoes, and your excitement! Long sleeves are required for safety on track. Everything else — including helmet and tyres — is provided.',
   },
   {
     question: 'Where is STAYDRIFTN located and how do I get there?',

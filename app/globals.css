@@ -2,10 +2,11 @@
 @plugin "@tailwindcss/forms";
 
 @theme {
-  --color-cyan-accent: #00E5FF;
-  --color-green-accent: #39FF14;
-  --color-card-dark: #0f172a;
+  --color-cyan-accent: #00d9ff;
+  --color-green-accent: #69fd45;
+  --color-card-dark: #001c37;
   --font-heading: "Barlow Condensed", sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
   --font-body: "Inter", sans-serif;
 }
 
@@ -26,6 +27,15 @@ body {
   background-color: #ffffff;
 }
 
+/* Graph paper / grid background for Options / CtaBanner / CarRentals */
+.grid-paper {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
 /* Section title styles */
 .section-title {
   font-family: var(--font-heading);
@@ -35,58 +45,99 @@ body {
   letter-spacing: 0.05em;
 }
 
-/* Button styles */
+/* Button styles — matching Figma exactly */
 .btn-cyan {
-  background-color: #00E5FF;
+  background-color: #00d9ff;
   color: #000000;
+  font-family: var(--font-body);
   font-weight: 700;
-  font-family: var(--font-heading);
-  letter-spacing: 0.05em;
-  transition: opacity 0.2s;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   cursor: pointer;
+  transition: opacity 0.2s;
 }
 .btn-cyan:hover {
   opacity: 0.9;
 }
 
-.btn-outline {
-  border: 2px solid #ffffff;
-  color: #ffffff;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  letter-spacing: 0.05em;
-  transition: background-color 0.2s, color 0.2s;
+.btn-cyan-glow {
+  background-color: #00d9ff;
+  color: #000000;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 18px;
+  border-radius: 8px;
+  box-shadow: 0px 0px 40px 0px rgba(7, 51, 197, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   cursor: pointer;
-}
-.btn-outline:hover {
-  background-color: #ffffff;
-  color: #000000;
-}
-
-.btn-green {
-  background-color: #39FF14;
-  color: #000000;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  letter-spacing: 0.05em;
   transition: opacity 0.2s;
-  cursor: pointer;
 }
-.btn-green:hover {
+.btn-cyan-glow:hover {
   opacity: 0.9;
 }
 
-/* Cyan checkmark list */
-.checkmark-list li {
-  position: relative;
-  padding-left: 1.5rem;
+.btn-white {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  box-shadow: 0px 0px 40px 0px rgba(0, 217, 255, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s;
 }
-.checkmark-list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #00E5FF;
+.btn-white:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: var(--font-body);
   font-weight: 700;
+  font-size: 16px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-green {
+  background-color: #69fd45;
+  color: #000000;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(105, 253, 69, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-green:hover {
+  opacity: 0.9;
 }
 
 /* Accordion animation */

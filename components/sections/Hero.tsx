@@ -1,70 +1,95 @@
+import Image from 'next/image'
+
 export default function Hero() {
   return (
-    <section className="min-h-screen relative overflow-hidden flex items-center justify-center">
-      {/* Video background */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover"
-        src="/video/hero.mp4"
-      />
+    <section className="relative h-[941px] overflow-hidden flex items-center justify-center">
+      {/* Background — silver GT86 on track */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero-bg2.png"
+          alt=""
+          fill
+          className="object-cover"
+          priority
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(30.95deg, rgba(0,217,255,0.08) 0%, rgba(0,0,0,0) 50%, rgba(255,105,180,0.08) 100%)' }}
+        />
+      </div>
 
-      {/* Fallback gradient (shown when no video) */}
-      <div className="absolute inset-0 bg-gradient-to-br from-zinc-900 via-zinc-800 to-black" />
-
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/60" />
-
-      {/* Decorative cyan diagonal slashes */}
+      {/* Dark gradient overlay */}
       <div
-        className="absolute left-0 top-0 h-full w-16 opacity-20 hidden md:block"
-        style={{
-          background: 'repeating-linear-gradient(60deg, #00E5FF 0, #00E5FF 2px, transparent 0, transparent 20px)',
-        }}
+        className="absolute inset-0"
+        style={{ background: 'linear-gradient(to bottom, rgba(10,10,10,0.65) 0%, rgba(10,10,10,0.3) 50%, #0a0a0a 100%)' }}
       />
-      <div
-        className="absolute right-0 bottom-0 h-64 w-16 opacity-20 hidden md:block"
-        style={{
-          background: 'repeating-linear-gradient(60deg, #00E5FF 0, #00E5FF 2px, transparent 0, transparent 20px)',
-        }}
-      />
+
+      {/* Top-left racing stripe */}
+      <div className="absolute top-0 left-0 w-full pointer-events-none" style={{ zIndex: 5 }}>
+        <img src="/images/hero-corner-tl.svg" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+      </div>
+
+      {/* Bottom-right racing stripe */}
+      <div className="absolute bottom-0 right-0 w-full pointer-events-none" style={{ zIndex: 5 }}>
+        <img src="/images/hero-corner-br.svg" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+      </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
+      <div className="relative z-10 text-center px-4 max-w-6xl mx-auto w-full">
         <h1
-          className="text-5xl sm:text-7xl lg:text-8xl font-black italic uppercase text-white leading-none mb-6"
-          style={{ fontFamily: 'var(--font-heading)' }}
+          className="font-black italic uppercase text-white leading-none mb-6"
+          style={{
+            fontFamily: 'var(--font-heading)',
+            fontSize: 'clamp(3rem, 11vw, 148px)',
+            letterSpacing: '7.44px',
+            textShadow: '0px 4px 0px black',
+          }}
         >
-          DRIFT SCHOOL AND EXPERIENCES
+          DRIFT SCHOOL<br />AND EXPERIENCES
         </h1>
 
         {/* Location row */}
         <div className="flex items-center justify-center gap-2 mb-10">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ filter: 'drop-shadow(1px 2px 0px black)', flexShrink: 0 }}>
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
             <circle cx="12" cy="10" r="3" />
           </svg>
           <span
-            className="text-[#00E5FF] text-lg sm:text-xl uppercase tracking-widest font-bold"
-            style={{ fontFamily: 'var(--font-heading)' }}
+            className="text-white uppercase font-bold whitespace-nowrap"
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.2rem, 3vw, 1.8rem)', letterSpacing: '5.82px', textShadow: '1px 2px 0px black' }}
           >
-            Okinawa, Japan
+            OKINAWA, JAPAN
           </span>
         </div>
 
         <a
           href="#experiences"
-          className="btn-cyan inline-block px-10 py-4 text-xl uppercase tracking-wider"
-          style={{ fontFamily: 'var(--font-heading)' }}
+          className="btn-cyan-glow inline-flex"
+          style={{ fontFamily: 'var(--font-body)', height: '56px', width: '260px' }}
         >
-          BOOK NOW →
+          SEE OPTIONS
+          <img src="/icons/icon-arrow.svg" alt="" className="w-4 h-4 ml-2" />
         </a>
       </div>
 
+      {/* SD sticker — bottom right */}
+      <div
+        className="absolute pointer-events-none hidden lg:block"
+        style={{ right: '120px', bottom: '90px', zIndex: 6 }}
+      >
+        <div style={{ transform: 'rotate(3.34deg)' }}>
+          <Image
+            src="/images/hero-sticker.png"
+            alt="StayDriftn"
+            width={140}
+            height={141}
+            className="object-contain"
+          />
+        </div>
+      </div>
+
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 animate-bounce">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 animate-bounce" style={{ zIndex: 6 }}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M7 10l5 5 5-5" />
         </svg>

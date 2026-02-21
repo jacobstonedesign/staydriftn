@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, FormEvent } from 'react'
+import React, { useState, FormEvent } from 'react'
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
@@ -34,32 +34,53 @@ export default function Contact() {
     }
   }
 
+  const inputClass = "w-full rounded-lg px-4 focus:outline-none focus:ring-2 focus:ring-[#00d9ff] transition-all text-sm"
+  const inputStyle: React.CSSProperties = {
+    fontFamily: 'var(--font-body)',
+    border: '1px solid rgba(255,255,255,0.15)',
+    height: '42px',
+    backgroundColor: 'rgba(255,255,255,0.06)',
+    color: '#ffffff',
+  }
+
   return (
-    <section id="contact" className="bg-black text-white py-20 px-4">
-      <div className="max-w-6xl mx-auto">
+    <section id="contact" className="relative overflow-hidden py-20 px-4" style={{ backgroundColor: '#0a0a0a' }}>
+      {/* Subtle top stripe */}
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#00d9ff]" />
+
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-14">
-          <h2 className="section-title text-4xl sm:text-5xl text-white mb-3">
+          <h2
+            className="font-black italic uppercase text-white leading-none"
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.5rem, 6vw, 64px)', letterSpacing: '3.6px' }}
+          >
             Contact Us
           </h2>
+          <p className="mt-2" style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(255,255,255,0.5)' }}>
+            Get in touch to book your session
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {/* Left — Form */}
-          <div>
+          <div
+            className="rounded-2xl p-7"
+            style={{ border: '1px solid rgba(255,255,255,0.1)', backgroundColor: 'rgba(255,255,255,0.03)' }}
+          >
             <h3
-              className="text-xl font-black italic uppercase text-[#00E5FF] mb-6"
-              style={{ fontFamily: 'var(--font-heading)' }}
+              className="uppercase text-white mb-6 font-black"
+              style={{ fontFamily: 'var(--font-heading)', fontSize: '28px', letterSpacing: '1px' }}
             >
-              Send Us a Message
+              SEND US A MESSAGE
             </h3>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label
                   htmlFor="firstName"
-                  className="block text-xs uppercase tracking-wider text-gray-400 mb-1"
-                  style={{ fontFamily: 'var(--font-heading)' }}
+                  className="block mb-1.5"
+                  style={{ fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: '12px', color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', letterSpacing: '0.8px' }}
                 >
                   First Name
                 </label>
@@ -69,16 +90,16 @@ export default function Contact() {
                   type="text"
                   required
                   placeholder="Takumi Fujiwara"
-                  className="w-full bg-zinc-900 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-[#00E5FF] transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-body)' }}
+                  className={inputClass}
+                  style={{ ...inputStyle }}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-xs uppercase tracking-wider text-gray-400 mb-1"
-                  style={{ fontFamily: 'var(--font-heading)' }}
+                  className="block mb-1.5"
+                  style={{ fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: '12px', color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', letterSpacing: '0.8px' }}
                 >
                   Email
                 </label>
@@ -88,16 +109,16 @@ export default function Contact() {
                   type="email"
                   required
                   placeholder="tofuya@example.com"
-                  className="w-full bg-zinc-900 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-[#00E5FF] transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-body)' }}
+                  className={inputClass}
+                  style={{ ...inputStyle }}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="phone"
-                  className="block text-xs uppercase tracking-wider text-gray-400 mb-1"
-                  style={{ fontFamily: 'var(--font-heading)' }}
+                  className="block mb-1.5"
+                  style={{ fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: '12px', color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', letterSpacing: '0.8px' }}
                 >
                   Phone
                 </label>
@@ -106,16 +127,16 @@ export default function Contact() {
                   name="phone"
                   type="tel"
                   placeholder="+81 90-1234-5678"
-                  className="w-full bg-zinc-900 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-[#00E5FF] transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-body)' }}
+                  className={inputClass}
+                  style={{ ...inputStyle }}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-xs uppercase tracking-wider text-gray-400 mb-1"
-                  style={{ fontFamily: 'var(--font-heading)' }}
+                  className="block mb-1.5"
+                  style={{ fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: '12px', color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', letterSpacing: '0.8px' }}
                 >
                   Message
                 </label>
@@ -123,26 +144,33 @@ export default function Contact() {
                   id="message"
                   name="message"
                   required
-                  rows={5}
+                  rows={4}
                   placeholder="Tell us about your experience level, questions, or booking request..."
-                  className="w-full bg-zinc-900 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-[#00E5FF] transition-colors text-sm resize-none"
-                  style={{ fontFamily: 'var(--font-body)' }}
+                  className={`${inputClass} resize-none py-3`}
+                  style={{ ...inputStyle, height: 'auto' }}
                 />
               </div>
 
-              {/* Submit */}
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="btn-cyan w-full py-4 text-sm uppercase tracking-wider disabled:opacity-60"
-                style={{ fontFamily: 'var(--font-heading)' }}
+                className="w-full flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity mt-2"
+                style={{
+                  backgroundColor: '#00d9ff',
+                  color: '#000000',
+                  fontFamily: 'var(--font-body)',
+                  fontWeight: 700,
+                  fontSize: '14px',
+                  borderRadius: '8px',
+                  height: '44px',
+                  letterSpacing: '0.5px',
+                }}
               >
                 {status === 'loading' ? 'Sending...' : 'SEND MESSAGE'}
               </button>
 
-              {/* Status messages */}
               {status === 'success' && (
-                <p className="text-[#39FF14] text-sm text-center" style={{ fontFamily: 'var(--font-body)' }}>
+                <p className="text-[#69fd45] text-sm text-center" style={{ fontFamily: 'var(--font-body)' }}>
                   Message sent! We&apos;ll be in touch soon.
                 </p>
               )}
@@ -154,64 +182,78 @@ export default function Contact() {
             </form>
           </div>
 
-          {/* Right — Contact details + map */}
-          <div>
-            <h3
-              className="text-xl font-black italic uppercase text-[#00E5FF] mb-6"
-              style={{ fontFamily: 'var(--font-heading)' }}
+          {/* Right — Details + map */}
+          <div className="flex flex-col gap-6">
+            <div
+              className="rounded-2xl p-7"
+              style={{ border: '1px solid rgba(255,255,255,0.1)', backgroundColor: 'rgba(255,255,255,0.03)' }}
             >
-              Contact Details
-            </h3>
+              <h3
+                className="uppercase text-white mb-5 font-black"
+                style={{ fontFamily: 'var(--font-heading)', fontSize: '28px', letterSpacing: '1px' }}
+              >
+                CONTACT DETAILS
+              </h3>
 
-            <div className="space-y-5 mb-8">
-              {/* Instagram */}
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-zinc-900 border border-gray-700 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" fill="#00E5FF" stroke="none" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-0.5" style={{ fontFamily: 'var(--font-heading)' }}>Instagram</p>
-                  <a
-                    href="https://instagram.com/staydriftn_rentals"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white hover:text-[#00E5FF] transition-colors text-sm"
-                    style={{ fontFamily: 'var(--font-body)' }}
+              <div className="space-y-5">
+                {/* Instagram */}
+                <div className="flex items-center gap-4">
+                  <div
+                    className="w-[42px] h-[42px] flex items-center justify-center flex-shrink-0 rounded-xl"
+                    style={{ backgroundColor: 'rgba(0,217,255,0.1)', border: '1px solid rgba(0,217,255,0.3)' }}
                   >
-                    @staydriftn_rentals
-                  </a>
+                    <img src="/icons/icon-instagram.svg" alt="Instagram" width={20} height={20} />
+                  </div>
+                  <div>
+                    <p style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '14px', color: '#ffffff' }}>
+                      Instagram
+                    </p>
+                    <a
+                      href="https://instagram.com/staydriftn_rentals"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#00d9ff] transition-colors"
+                      style={{ fontFamily: 'var(--font-body)', fontWeight: 400, fontSize: '13px', color: 'rgba(255,255,255,0.6)' }}
+                    >
+                      @staydriftn_rentals
+                    </a>
+                  </div>
                 </div>
-              </div>
 
-              {/* Location */}
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 bg-zinc-900 border border-gray-700 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-0.5" style={{ fontFamily: 'var(--font-heading)' }}>Location</p>
-                  <p className="text-white text-sm leading-relaxed" style={{ fontFamily: 'var(--font-body)' }}>
-                    Motor Sports Multifield Okinawa<br />
-                    152-8 Kurashiki, Okinawa, 904-2145
-                  </p>
+                {/* Location */}
+                <div className="flex items-start gap-4">
+                  <div
+                    className="w-[42px] h-[42px] flex items-center justify-center flex-shrink-0 rounded-xl"
+                    style={{ backgroundColor: 'rgba(0,217,255,0.1)', border: '1px solid rgba(0,217,255,0.3)' }}
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00d9ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '14px', color: '#ffffff' }}>
+                      Location
+                    </p>
+                    <p style={{ fontFamily: 'var(--font-body)', fontWeight: 400, fontSize: '13px', color: 'rgba(255,255,255,0.6)', lineHeight: '20px' }}>
+                      Motor Sports Multifield Okinawa<br />
+                      152-8 Kurashiki, Okinawa, 904-2145
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Map */}
-            <div className="rounded-xl overflow-hidden border border-gray-700 mb-4">
+            {/* Google Maps embed */}
+            <div
+              className="overflow-hidden flex-1"
+              style={{ borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)', minHeight: '280px' }}
+            >
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3579.3!2d127.77!3d26.48!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34e5013c88a5b0c3%3A0x1234567890abcdef!2sMotor%20Sports%20Multifield%20Okinawa!5e0!3m2!1sen!2sjp!4v1700000000000!5m2!1sen!2sjp"
+                src="https://maps.google.com/maps?q=Motor+Sports+Multifield+Okinawa,+152-8+Kurashiki,+Okinawa+904-2145,+Japan&output=embed&z=15"
                 width="100%"
-                height="250"
-                style={{ border: 0 }}
+                height="100%"
+                style={{ border: 0, display: 'block', minHeight: '280px' }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -220,11 +262,11 @@ export default function Contact() {
             </div>
 
             <a
-              href="https://maps.google.com/?q=Motor+Sports+Multifield+Okinawa+152-8+Kurashiki+Okinawa"
+              href="https://www.google.com/maps/dir/?api=1&destination=Motor+Sports+Multifield+Okinawa,+152-8+Kurashiki,+Okinawa+904-2145"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#00E5FF] text-sm font-semibold hover:underline"
-              style={{ fontFamily: 'var(--font-body)' }}
+              className="underline text-[#00d9ff] font-semibold hover:opacity-80 transition-opacity"
+              style={{ fontFamily: 'var(--font-body)', fontSize: '14px' }}
             >
               Get directions →
             </a>
