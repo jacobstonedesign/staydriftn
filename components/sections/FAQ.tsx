@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { faqs } from '@/lib/data'
 
 export default function FAQ() {
@@ -14,16 +13,13 @@ export default function FAQ() {
         <img src="/images/faq-corner-tl.svg" alt="" style={{ display: 'block' }} />
       </div>
       {/* Bottom-right badge */}
-      <div className="absolute bottom-5 right-5 pointer-events-none" style={{ width: 72, height: 72, position: 'absolute' }}>
-        <Image
-          src="/images/faq-corner-btn.png"
-          unoptimized
-          alt=""
-          width={72}
-          height={72}
-          className="object-contain"
-        />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/faq-corner-btn.png"
+        alt=""
+        className="absolute bottom-5 right-5 pointer-events-none"
+        style={{ width: 72, height: 72, objectFit: 'contain' }}
+      />
 
       <div className="max-w-3xl mx-auto relative">
         {/* Header */}
