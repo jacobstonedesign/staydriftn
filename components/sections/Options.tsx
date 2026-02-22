@@ -99,7 +99,7 @@ export default function Options() {
                       letterSpacing: '0.5px',
                     }}
                   >
-                    FROM {option.from}
+                    {option.flatRate ? option.from : `FROM ${option.from}`}
                   </p>
                 </div>
 

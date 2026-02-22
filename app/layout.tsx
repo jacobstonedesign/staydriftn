@@ -29,7 +29,33 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'StayDriftn | Drift School & Experiences — Okinawa, Japan',
   description: 'Experience the thrill of drifting at Motor Sports Multifield Okinawa. Drift experiences, school sessions LVL 1 & 2, 1:1 tuition, and drift car rentals.',
-  keywords: ['drift school', 'drift experience', 'Okinawa', 'Japan', 'drift car rental', 'motorsport'],
+  keywords: ['drift school', 'drift experience', 'Okinawa', 'Japan', 'drift car rental', 'motorsport', 'staydriftn', 'drifting okinawa'],
+  metadataBase: new URL('https://staydriftn.com'),
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'StayDriftn | Drift School & Experiences — Okinawa, Japan',
+    description: 'Experience the thrill of drifting at Motor Sports Multifield Okinawa. Drift experiences, school sessions LVL 1 & 2, 1:1 tuition, and drift car rentals.',
+    url: 'https://staydriftn.com',
+    siteName: 'StayDriftn',
+    images: [
+      {
+        url: '/images/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'StayDriftn — Drift School and Experiences, Okinawa Japan',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'StayDriftn | Drift School & Experiences — Okinawa, Japan',
+    description: 'Experience the thrill of drifting at Motor Sports Multifield Okinawa. Drift experiences, school sessions LVL 1 & 2, 1:1 tuition, and drift car rentals.',
+    images: ['/images/og-image.png'],
+  },
 }
 
 export default function RootLayout({
@@ -37,8 +63,38 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SportsActivityLocation',
+    name: 'StayDriftn',
+    description: 'Drift school and experiences at Motor Sports Multifield Okinawa. Sessions for all skill levels including drift experience, school LVL 1 & 2, 1:1 tuition, and car rentals.',
+    url: 'https://staydriftn.com',
+    telephone: null,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '152-8 Kurashiki',
+      addressLocality: 'Okinawa',
+      postalCode: '904-2145',
+      addressCountry: 'JP',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 26.4833,
+      longitude: 127.9167,
+    },
+    image: 'https://staydriftn.com/images/og-image.png',
+    sameAs: ['https://www.instagram.com/staydriftn_rentals'],
+    priceRange: '¥¥',
+  }
+
   return (
     <html lang="en" className={`${barlowCondensed.variable} ${bebasNeue.variable} ${inter.variable}`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body>
         <Navbar />
         <div className="pt-[80px]">

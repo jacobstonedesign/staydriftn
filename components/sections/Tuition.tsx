@@ -46,7 +46,7 @@ export default function Tuition() {
             className="font-black italic uppercase text-white"
             style={{ fontFamily: 'var(--font-heading)', fontSize: '32px', letterSpacing: '3.6px' }}
           >
-            FROM ¥30,000
+            FROM ¥15,000
           </p>
           <a
             href="#contact"
