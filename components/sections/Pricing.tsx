@@ -79,7 +79,7 @@ export default function Pricing() {
                     flex: '1',
                   }}
                 >
-                  <div className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-1">
                     {plan.group && (
                       <p
                         className="font-bold tracking-[1px]"
@@ -135,7 +135,7 @@ export default function Pricing() {
                     >
                       DISCOUNT
                     </span>
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-1">
                       <p
                         className="font-bold tracking-[1px]"
                         style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'rgba(0,0,0,0.6)', textTransform: 'uppercase' }}
@@ -178,7 +178,7 @@ export default function Pricing() {
                 >
                   WHAT&apos;S INCLUDED
                 </p>
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col gap-1">
                   {plan.includes.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <img src="/icons/icon-check.svg" alt="" className="w-4 h-4 flex-shrink-0 mt-0.5" />

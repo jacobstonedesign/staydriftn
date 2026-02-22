@@ -118,7 +118,7 @@ export default function Options() {
                 </div>
 
                 {/* Features — flex-1 so CTA is pushed to bottom */}
-                <ul className="flex flex-col gap-2 px-6 mt-4 flex-1">
+                <ul className="flex flex-col gap-1 px-6 mt-4 flex-1">
                   {option.features.map((f, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <img src="/icons/icon-check.svg" alt="" className="w-4 h-4 flex-shrink-0 mt-0.5" />
