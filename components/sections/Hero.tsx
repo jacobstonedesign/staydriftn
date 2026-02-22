@@ -83,7 +83,7 @@ export default function Hero() {
         className="absolute pointer-events-none hidden lg:block"
         style={{ right: '20px', bottom: '90px', zIndex: 6 }}
       >
-        <div className="sticker-spin">
+        <div style={{ transform: 'rotate(3.34deg)' }}>
           <Image
             src="/images/hero-sticker.png"
             alt="StayDriftn"
