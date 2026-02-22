@@ -1,4 +1,5 @@
 import { schedule } from '@/lib/data'
+import FadeUp from '@/components/FadeUp'
 
 export default function Schedule() {
   return (
@@ -14,14 +15,14 @@ export default function Schedule() {
 
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
+        <FadeUp className="text-center mb-12">
           <h2
             className="font-black italic uppercase text-black leading-none"
             style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.4rem, 7vw, 56px)', letterSpacing: '3.6px' }}
           >
             Drift Schedule (February)
           </h2>
-        </div>
+        </FadeUp>
 
         {/* Mobile scroll hint */}
         <div className="md:hidden flex items-center justify-end gap-1 mb-2">
@@ -30,6 +31,7 @@ export default function Schedule() {
         </div>
 
         {/* Table — horizontally scrollable on mobile */}
+        <FadeUp delay={100}>
         <div className="overflow-x-auto rounded-[12px]" style={{ border: '2.5px solid #00d9ff' }}>
           <div style={{ minWidth: '480px', backgroundColor: '#000000' }}>
 
@@ -92,6 +94,8 @@ export default function Schedule() {
 
           </div>
         </div>
+
+        </FadeUp>
 
         {/* Note */}
         <p className="text-left mt-3" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'rgba(0,0,0,0.5)' }}>

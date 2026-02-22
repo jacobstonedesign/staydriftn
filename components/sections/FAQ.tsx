@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { faqs } from '@/lib/data'
+import FadeUp from '@/components/FadeUp'
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
@@ -19,7 +20,7 @@ export default function FAQ() {
 
       <div className="max-w-3xl mx-auto relative">
         {/* Header */}
-        <div className="text-center mb-14">
+        <FadeUp className="text-center mb-14">
           <h2
             className="font-black italic uppercase text-black leading-none mb-4"
             style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.2rem, 6vw, 64px)', letterSpacing: '3.6px' }}
@@ -29,9 +30,10 @@ export default function FAQ() {
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(0,0,0,0.6)' }}>
             Everything you need to know
           </p>
-        </div>
+        </FadeUp>
 
         {/* Accordion */}
+        <FadeUp delay={150}>
         <div className="rounded-xl overflow-hidden border border-black/10">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index
@@ -94,6 +96,7 @@ export default function FAQ() {
             )
           })}
         </div>
+        </FadeUp>
       </div>
     </section>
   )

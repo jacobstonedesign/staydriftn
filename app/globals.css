@@ -146,3 +146,38 @@ body {
   overflow: hidden;
   transition: max-height 0.3s ease;
 }
+
+/* Scroll fade-up reveal */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fade-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero word stagger */
+@keyframes heroWordIn {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  animation: heroWordIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-fade {
+  opacity: 0;
+  animation: heroWordIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Sticker slow spin */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.sticker-spin {
+  animation: spinSlow 25s linear infinite;
+}

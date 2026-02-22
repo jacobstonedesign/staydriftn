@@ -1,4 +1,5 @@
 import { options } from '@/lib/data'
+import FadeUp from '@/components/FadeUp'
 
 export default function Options() {
   return (
@@ -13,7 +14,7 @@ export default function Options() {
     >
       <div className="max-w-[1440px] mx-auto px-4 lg:px-16">
         {/* Header */}
-        <div className="text-center mb-16">
+        <FadeUp className="text-center mb-16">
           <h2
             className="font-black italic uppercase text-black mb-4 leading-none"
             style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.8rem, 8vw, 72px)', letterSpacing: '3.6px' }}
@@ -23,16 +24,16 @@ export default function Options() {
           <p className="text-black text-base" style={{ fontFamily: 'var(--font-body)' }}>
             Choose the session that works for you
           </p>
-        </div>
+        </FadeUp>
 
         {/* Cards grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {options.map((option) => {
+          {options.map((option, i) => {
             const isDark = option.dark
 
             return (
+              <FadeUp key={option.id} delay={i * 120}>
               <div
-                key={option.id}
                 className="relative rounded-[14px] flex flex-col"
                 style={{
                   border: '2px solid',
@@ -157,6 +158,7 @@ export default function Options() {
                   </a>
                 </div>
               </div>
+              </FadeUp>
             )
           })}
         </div>

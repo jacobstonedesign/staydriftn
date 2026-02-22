@@ -1,4 +1,5 @@
 import { pricing } from '@/lib/data'
+import FadeUp from '@/components/FadeUp'
 
 export default function Pricing() {
   return (
@@ -13,7 +14,7 @@ export default function Pricing() {
     >
       <div className="max-w-[1440px] mx-auto px-4 lg:px-16">
         {/* Header */}
-        <div className="text-center mb-16">
+        <FadeUp className="text-center mb-16">
           <h2
             className="font-black italic uppercase text-black mb-4 leading-none"
             style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.8rem, 8vw, 72px)', letterSpacing: '3.6px' }}
@@ -23,13 +24,13 @@ export default function Pricing() {
           <p className="text-black text-base" style={{ fontFamily: 'var(--font-body)' }}>
             All-inclusive 3 hour sessions
           </p>
-        </div>
+        </FadeUp>
 
         {/* Cards */}
         <div className="flex justify-center gap-8 flex-wrap">
           {pricing.map((plan, index) => (
+            <FadeUp key={index} delay={index * 150}>
             <div
-              key={index}
               className="flex flex-col overflow-hidden"
               style={{
                 backgroundColor: '#ffffff',
@@ -213,6 +214,7 @@ export default function Pricing() {
                 </a>
               </div>
             </div>
+            </FadeUp>
           ))}
         </div>
       </div>

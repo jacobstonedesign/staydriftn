@@ -1,4 +1,5 @@
 import { cars } from '@/lib/data'
+import FadeUp from '@/components/FadeUp'
 
 export default function CarRentals() {
   return (
@@ -13,7 +14,7 @@ export default function CarRentals() {
     >
       <div className="max-w-[1440px] mx-auto px-4 lg:px-16">
         {/* Header */}
-        <div className="text-center mb-14">
+        <FadeUp className="text-center mb-14">
           <h2
             className="font-black italic uppercase text-black leading-none mb-4"
             style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.8rem, 8vw, 72px)', letterSpacing: '3.6px' }}
@@ -26,13 +27,13 @@ export default function CarRentals() {
           >
             Choose a drift-ready car for track time or competition use. Maintained, prepped, and inspected before each booking. Availability is limited, so book in advance.
           </p>
-        </div>
+        </FadeUp>
 
         {/* Cards — 3 columns desktop, 1 column mobile */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {cars.map((car) => (
+          {cars.map((car, i) => (
+            <FadeUp key={car.name} delay={i * 120}>
             <div
-              key={car.name}
               className="relative overflow-hidden flex flex-col"
               style={{
                 backgroundColor: '#ffffff',
@@ -100,6 +101,7 @@ export default function CarRentals() {
                 </a>
               </div>
             </div>
+            </FadeUp>
           ))}
         </div>
       </div>

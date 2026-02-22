@@ -47,11 +47,15 @@ export default function Hero() {
             textShadow: '0px 4px 0px black',
           }}
         >
-          DRIFT SCHOOL<br />AND EXPERIENCES
+          <span className="hero-word" style={{ animationDelay: '0.1s' }}>DRIFT</span>{' '}
+          <span className="hero-word" style={{ animationDelay: '0.25s' }}>SCHOOL</span>
+          <br />
+          <span className="hero-word" style={{ animationDelay: '0.4s' }}>AND</span>{' '}
+          <span className="hero-word" style={{ animationDelay: '0.55s' }}>EXPERIENCES</span>
         </h1>
 
         {/* Location row */}
-        <div className="flex items-center justify-center gap-2 mb-10">
+        <div className="hero-fade flex items-center justify-center gap-2 mb-10" style={{ animationDelay: '0.75s' }}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ filter: 'drop-shadow(1px 2px 0px black)', flexShrink: 0 }}>
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
             <circle cx="12" cy="10" r="3" />
@@ -66,8 +70,8 @@ export default function Hero() {
 
         <a
           href="#experiences"
-          className="btn-cyan-glow inline-flex"
-          style={{ fontFamily: 'var(--font-body)', height: '56px', width: '260px' }}
+          className="hero-fade btn-cyan-glow inline-flex"
+          style={{ fontFamily: 'var(--font-body)', height: '56px', width: '260px', animationDelay: '0.9s' }}
         >
           SEE OPTIONS
           <img src="/icons/icon-arrow.svg" alt="" className="w-4 h-4 ml-2" />
@@ -79,7 +83,7 @@ export default function Hero() {
         className="absolute pointer-events-none hidden lg:block"
         style={{ right: '20px', bottom: '90px', zIndex: 6 }}
       >
-        <div style={{ transform: 'rotate(3.34deg)' }}>
+        <div className="sticker-spin">
           <Image
             src="/images/hero-sticker.png"
             alt="StayDriftn"
