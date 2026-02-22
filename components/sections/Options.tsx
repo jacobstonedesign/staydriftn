@@ -27,7 +27,7 @@ export default function Options() {
         </FadeUp>
 
         {/* Cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
           {options.map((option, i) => {
             const isDark = option.dark
 
