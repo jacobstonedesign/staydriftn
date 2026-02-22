@@ -43,9 +43,9 @@ export default function Footer() {
             </div>
 
             {/* Partner logo (Ishikawa Kaitai) — breaks to new line on mobile */}
-            <div className="relative flex-shrink-0 md:flex-shrink-0" style={{ width: '140px', height: '70px' }}>
+            <div className="relative flex-shrink-0 md:flex-shrink-0" style={{ width: '180px', height: '80px' }}>
               <Image
-                src="/images/footer-partner.png"
+                src="/images/footer-partner.jpg"
                 alt="Ishikawa Kaitai"
                 fill
                 className="object-contain object-bottom object-left"
