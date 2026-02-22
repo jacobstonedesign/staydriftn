@@ -11,6 +11,7 @@ export async function POST(req: Request) {
   const { error } = await resend.emails.send({
     from: 'StayDriftn <noreply@staydriftn.com>',
     to: [process.env.CONTACT_EMAIL!],
+    replyTo: email,
     subject: `New contact from ${firstName}`,
     html: `
       <h2>New Contact Form Submission</h2>
