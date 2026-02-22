@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 export default function Hero() {
   return (
-    <section className="relative h-screen flex items-center justify-center pt-[80px]">
+    <section className="relative flex items-center justify-center" style={{ height: 'calc(100vh - 80px)' }}>
       {/* Background — looping video */}
       <div className="absolute inset-0 overflow-hidden">
         <video
