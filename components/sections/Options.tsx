@@ -41,7 +41,6 @@ export default function Options() {
                   background: isDark
                     ? 'radial-gradient(circle at 50% 50%, rgba(0,28,55,1) 0%, rgba(0,15,30,1) 100%)'
                     : '#ffffff',
-                  minHeight: '480px',
                   overflow: 'hidden',
                 }}
               >
