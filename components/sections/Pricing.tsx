@@ -27,7 +27,7 @@ export default function Pricing() {
         </FadeUp>
 
         {/* Cards */}
-        <div className="flex justify-center gap-8 flex-wrap">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {pricing.map((plan, index) => (
             <FadeUp key={index} delay={index * 150}>
             <div
@@ -36,10 +36,6 @@ export default function Pricing() {
                 backgroundColor: '#ffffff',
                 border: '2px solid rgba(0,0,0,0.8)',
                 borderRadius: '14px',
-                width: '620px',
-                minWidth: '300px',
-                flex: '1 1 300px',
-                maxWidth: '660px',
               }}
             >
               {/* Card title */}
