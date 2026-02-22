@@ -69,7 +69,7 @@ export default function CarRentals() {
               <div className="px-6 pt-3 flex flex-col gap-1 flex-1">
                 {car.specs.map((spec, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <img src="/icons/icon-check.svg" alt="" className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                    <img src="/icons/icon-check-green.svg" alt="" className="w-4 h-4 flex-shrink-0 mt-0.5" />
                     <span
                       style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.7)', lineHeight: '22px' }}
                     >
