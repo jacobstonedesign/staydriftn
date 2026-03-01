@@ -45,11 +45,11 @@ export default function Schedule() {
         <img src="/images/hero-corner-br.svg" alt="" style={{ display: 'block' }} />
       </div>
 
-      <div className="max-w-xl mx-auto">
+      <div className="max-w-3xl mx-auto">
         <FadeUp className="text-center mb-10">
           <h2
-            className="font-black italic uppercase text-black leading-none"
-            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.4rem, 7vw, 56px)', letterSpacing: '3.6px' }}
+            className="font-black italic uppercase text-black leading-none whitespace-nowrap"
+            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.8rem, 5.5vw, 56px)', letterSpacing: '3.6px' }}
           >
             Drift Schedule ({MONTH_FULL[monthStr]})
           </h2>
@@ -63,11 +63,11 @@ export default function Schedule() {
             className="rounded-2xl overflow-hidden"
             style={{ border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 2px 24px rgba(0,0,0,0.06)' }}
           >
-            {/* Day headers */}
-            <div className="grid grid-cols-7 border-b border-black/[0.06]">
+            {/* Day headers — black */}
+            <div className="grid grid-cols-7" style={{ backgroundColor: '#000000' }}>
               {DAY_HEADERS.map((d, i) => (
                 <div key={i} className="py-3 text-center">
-                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: 'rgba(0,0,0,0.28)', letterSpacing: '0.5px' }}>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.5px' }}>
                     {d}
                   </span>
                 </div>
@@ -75,7 +75,7 @@ export default function Schedule() {
             </div>
 
             {/* Cells */}
-            <div className="grid grid-cols-7 p-2 gap-1">
+            <div className="grid grid-cols-7 p-2 sm:p-3 gap-1 sm:gap-2">
               {cells.map((day, i) => {
                 if (!day) return <div key={i} />
 
@@ -87,14 +87,14 @@ export default function Schedule() {
                 return (
                   <div
                     key={i}
-                    className="flex flex-col items-center rounded-xl py-2"
-                    style={{ backgroundColor: isDrift ? 'rgba(0,217,255,0.08)' : 'transparent' }}
+                    className="flex flex-col items-center rounded-xl py-2 sm:py-3"
+                    style={{ backgroundColor: 'transparent' }}
                   >
                     {/* Date number */}
                     <span
                       style={{
                         fontFamily: 'var(--font-body)',
-                        fontSize: 'clamp(12px, 3.5vw, 16px)',
+                        fontSize: 'clamp(13px, 2.8vw, 20px)',
                         fontWeight: isDrift ? 700 : 400,
                         color: isDrift ? '#000000' : 'rgba(0,0,0,0.2)',
                         lineHeight: 1,
@@ -105,21 +105,21 @@ export default function Schedule() {
 
                     {/* Two dots — AM and PM */}
                     {isDrift && (
-                      <div className="flex gap-0.5 mt-1.5">
+                      <div className="flex gap-1 mt-2">
                         <div
                           className="rounded-full"
                           style={{
-                            width: 'clamp(5px, 1.5vw, 7px)',
-                            height: 'clamp(5px, 1.5vw, 7px)',
-                            backgroundColor: hasAM ? '#00d9ff' : 'rgba(0,0,0,0.1)',
+                            width: 'clamp(5px, 1.2vw, 8px)',
+                            height: 'clamp(5px, 1.2vw, 8px)',
+                            backgroundColor: hasAM ? '#00d9ff' : 'rgba(0,0,0,0.12)',
                           }}
                         />
                         <div
                           className="rounded-full"
                           style={{
-                            width: 'clamp(5px, 1.5vw, 7px)',
-                            height: 'clamp(5px, 1.5vw, 7px)',
-                            backgroundColor: hasPM ? '#00d9ff' : 'rgba(0,0,0,0.1)',
+                            width: 'clamp(5px, 1.2vw, 8px)',
+                            height: 'clamp(5px, 1.2vw, 8px)',
+                            backgroundColor: hasPM ? '#00d9ff' : 'rgba(0,0,0,0.12)',
                           }}
                         />
                       </div>
