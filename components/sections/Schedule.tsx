@@ -51,10 +51,10 @@ export default function Schedule() {
             className="font-black italic uppercase text-black leading-none"
             style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.4rem, 7vw, 56px)', letterSpacing: '3.6px' }}
           >
-            {MONTH_FULL[monthStr]} Sessions
+            Drift Schedule ({MONTH_FULL[monthStr]})
           </h2>
           <p className="mt-2" style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(0,0,0,0.4)' }}>
-            09:00–12:00 &nbsp;·&nbsp; 13:00–16:00
+            Sessions run 09:00–12:00 and 13:00–16:00
           </p>
         </FadeUp>
 
