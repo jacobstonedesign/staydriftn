@@ -75,9 +75,17 @@ export default function Schedule() {
             </div>
 
             {/* Cells */}
-            <div className="grid grid-cols-7 p-2 sm:p-3 gap-1 sm:gap-2">
+            <div className="grid grid-cols-7">
               {cells.map((day, i) => {
-                if (!day) return <div key={i} />
+                if (!day) return (
+                  <div
+                    key={i}
+                    style={{
+                      borderRight: '1px solid rgba(0,0,0,0.07)',
+                      borderBottom: '1px solid rgba(0,0,0,0.07)',
+                    }}
+                  />
+                )
 
                 const session = sessionMap[day]
                 const hasAM = session?.am ?? false
@@ -87,8 +95,11 @@ export default function Schedule() {
                 return (
                   <div
                     key={i}
-                    className="flex flex-col items-center rounded-xl py-2 sm:py-3"
-                    style={{ backgroundColor: 'transparent' }}
+                    className="flex flex-col items-center py-3 sm:py-4"
+                    style={{
+                      borderRight: '1px solid rgba(0,0,0,0.07)',
+                      borderBottom: '1px solid rgba(0,0,0,0.07)',
+                    }}
                   >
                     {/* Date number */}
                     <span
