@@ -67,7 +67,7 @@ export default function Schedule() {
             <div className="grid grid-cols-7" style={{ backgroundColor: '#000000' }}>
               {DAY_HEADERS.map((d, i) => (
                 <div key={i} className="py-3 text-center">
-                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.5px' }}>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: '#ffffff', letterSpacing: '0.5px' }}>
                     {d}
                   </span>
                 </div>
