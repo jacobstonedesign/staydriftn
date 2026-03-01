@@ -85,13 +85,21 @@ export const pricing = [
 ]
 
 export const schedule = [
-  { date: 'Feb 6',  day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Feb 7',  day: 'Sat', morning: 'Drift session',  afternoon: 'Not available' },
-  { date: 'Feb 9',  day: 'Mon', morning: 'Not available',  afternoon: 'Drift session' },
-  { date: 'Feb 13', day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Feb 24', day: 'Tue', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Feb 25', day: 'Wed', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Feb 28', day: 'Sat', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Mar 1',  day: 'Sun', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Mar 2',  day: 'Mon', morning: 'Drift session',  afternoon: 'Not available' },
+  { date: 'Mar 6',  day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Mar 7',  day: 'Sat', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Mar 9',  day: 'Mon', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Mar 10', day: 'Tue', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Mar 13', day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Mar 16', day: 'Mon', morning: 'Not available',  afternoon: 'Drift session' },
+  { date: 'Mar 17', day: 'Tue', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Mar 18', day: 'Wed', morning: 'Not available',  afternoon: 'Drift session' },
+  { date: 'Mar 20', day: 'Fri', morning: 'Drift session',  afternoon: 'Not available' },
+  { date: 'Mar 23', day: 'Mon', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Mar 24', day: 'Tue', morning: 'Not available',  afternoon: 'Drift session' },
+  { date: 'Mar 25', day: 'Wed', morning: 'Not available',  afternoon: 'Drift session' },
+  { date: 'Mar 26', day: 'Thu', morning: 'Drift session',  afternoon: 'Drift session' },
 ]
 
 export const cars = [

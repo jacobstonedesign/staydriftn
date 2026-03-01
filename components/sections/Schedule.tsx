@@ -20,7 +20,7 @@ export default function Schedule() {
             className="font-black italic uppercase text-black leading-none"
             style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.4rem, 7vw, 56px)', letterSpacing: '3.6px' }}
           >
-            Drift Schedule (February)
+            Drift Schedule (March)
           </h2>
         </FadeUp>
 
