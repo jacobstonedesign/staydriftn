@@ -3,6 +3,7 @@ import { Barlow_Condensed, Inter, Bebas_Neue } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { Analytics } from '@vercel/analytics/next'
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -101,6 +102,7 @@ export default function RootLayout({
           {children}
         </div>
         <Footer />
+        <Analytics />
       </body>
     </html>
   )
