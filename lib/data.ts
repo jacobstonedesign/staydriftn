@@ -52,7 +52,7 @@ export const options = [
 export const pricing = [
   {
     title: 'DRIFT EXPERIENCE/SCHOOL LVL 1',
-    description: 'Arrive and drive. A complete drift experience of LVL 1 intro.',
+    description: 'Arrive and drive. Choose between a pure drift experience or structured LVL 1 coaching.',
     standard: { price: '¥45,000', deposit: '¥10,000', balance: '¥35,000' },
     group: { price: '¥35,000', label: 'per person (3 people)', deposit: '¥10,000', balance: '¥25,000' },
     includes: [
