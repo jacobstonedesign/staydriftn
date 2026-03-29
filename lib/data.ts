@@ -85,23 +85,16 @@ export const pricing = [
 ]
 
 export const schedule = [
-  { date: 'Mar 1',  day: 'Sun', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 2',  day: 'Mon', morning: 'Drift session',  afternoon: 'Not available' },
-  { date: 'Mar 6',  day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 7',  day: 'Sat', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 9',  day: 'Mon', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 10', day: 'Tue', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 11', day: 'Wed', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 13', day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 16', day: 'Mon', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 17', day: 'Tue', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 18', day: 'Wed', morning: 'Not available',  afternoon: 'Drift session' },
-  { date: 'Mar 19', day: 'Thu', morning: 'Drift session',  afternoon: 'Not available' },
-  { date: 'Mar 20', day: 'Fri', morning: 'Drift session',  afternoon: 'Not available' },
-  { date: 'Mar 23', day: 'Mon', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 24', day: 'Tue', morning: 'Drift session',  afternoon: 'Drift session' },
-  { date: 'Mar 25', day: 'Wed', morning: 'Not available',  afternoon: 'Drift session' },
-  { date: 'Mar 26', day: 'Thu', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Apr 3',  day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Apr 4',  day: 'Sat', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Apr 6',  day: 'Mon', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Apr 7',  day: 'Tue', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Apr 8',  day: 'Wed', morning: 'Drift session',  afternoon: 'Not available' },
+  { date: 'Apr 9',  day: 'Thu', morning: 'Drift session',  afternoon: 'Not available' },
+  { date: 'Apr 17', day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Apr 20', day: 'Mon', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Apr 24', day: 'Fri', morning: 'Drift session',  afternoon: 'Drift session' },
+  { date: 'Apr 27', day: 'Mon', morning: 'Drift session',  afternoon: 'Drift session' },
 ]
 
 export const cars = [
