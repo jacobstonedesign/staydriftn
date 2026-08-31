@@ -23,6 +23,17 @@ export default function SimulatorBanner() {
 
       {/* Content */}
       <FadeUp className="relative z-10 text-center px-4 py-16" style={{ maxWidth: '784px' }}>
+        <span
+          className="inline-block text-white text-xs font-bold px-3 py-1 uppercase tracking-wide mb-4"
+          style={{
+            backgroundColor: '#ec1968',
+            borderRadius: '9999px',
+            fontFamily: 'var(--font-body)',
+          }}
+        >
+          NEW
+        </span>
+
         <h2
           className="font-black italic uppercase text-white leading-none mb-8"
           style={{
