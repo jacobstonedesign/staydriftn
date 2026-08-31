@@ -1,4 +1,5 @@
 import Hero from '@/components/sections/Hero'
+import SimulatorBanner from '@/components/sections/SimulatorBanner'
 import Options from '@/components/sections/Options'
 import CtaBanner from '@/components/sections/CtaBanner'
 import Pricing from '@/components/sections/Pricing'
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <SimulatorBanner />
       <Options />
       <CtaBanner />
       <Pricing />

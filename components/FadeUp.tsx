@@ -6,10 +6,12 @@ export default function FadeUp({
   children,
   delay = 0,
   className = '',
+  style,
 }: {
   children: React.ReactNode
   delay?: number
   className?: string
+  style?: React.CSSProperties
 }) {
   const ref = useRef<HTMLDivElement>(null)
 
@@ -32,7 +34,7 @@ export default function FadeUp({
   }, [delay])
 
   return (
-    <div ref={ref} className={`fade-up ${className}`}>
+    <div ref={ref} className={`fade-up ${className}`} style={style}>
       {children}
     </div>
   )
