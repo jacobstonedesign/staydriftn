@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StayDriftn
 
-## Getting Started
+Marketing and booking-enquiry site for StayDriftn, a drift experience business at Motor Sports Multifield in Okinawa, Japan.
 
-First, run the development server:
+**Live:** https://staydriftn.com
+
+![StayDriftn homepage](docs/screenshot.jpg)
+
+## Features
+
+- Single-page site with sections for car rentals, pricing, tuition, add-on options, schedule, FAQ and contact
+- Content (prices, packages, FAQs) kept in one data file (`lib/data.ts`) so it can be updated without touching layout code
+- Contact form that sends enquiries via [Resend](https://resend.com) (`app/api/contact`)
+- Resend webhook endpoint (`app/api/resend-webhook`) that verifies the Svix HMAC signature and emails an alert when a message bounces or is marked as spam
+- SEO: generated sitemap and robots, Open Graph tags and JSON-LD structured data
+- Scroll-triggered fade-in animations
+
+## Stack
+
+Next.js (App Router) · React · TypeScript · Tailwind CSS · Resend · Vercel
+
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Sending contact form emails |
+| `CONTACT_EMAIL` | Where enquiries are delivered |
+| `RESEND_WEBHOOK_SECRET` | Verifying webhook signatures |
