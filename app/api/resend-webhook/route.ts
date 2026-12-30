@@ -2,6 +2,15 @@ import { Resend } from 'resend'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
+function escapeHtml(value: unknown) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 export async function POST(req: Request) {
   const secret = process.env.RESEND_WEBHOOK_SECRET
   if (!secret) {
@@ -21,7 +30,6 @@ export async function POST(req: Request) {
 
   // Verify signature using HMAC-SHA256
   const encoder = new TextEncoder()
-  const keyData = encoder.encode(secret.replace('whsec_', ''))
   const msgData = encoder.encode(`${svixId}.${svixTimestamp}.${body}`)
 
   const cryptoKey = await crypto.subtle.importKey(
@@ -49,11 +57,11 @@ export async function POST(req: Request) {
       subject: `Email alert: ${type}`,
       html: `
         <h2>Email Delivery Alert</h2>
-        <p><strong>Event:</strong> ${type}</p>
-        <p><strong>To:</strong> ${data.to?.join(', ')}</p>
-        <p><strong>Subject:</strong> ${data.subject}</p>
-        <p><strong>Time:</strong> ${data.created_at}</p>
-        ${data.bounce ? `<p><strong>Bounce reason:</strong> ${JSON.stringify(data.bounce)}</p>` : ''}
+        <p><strong>Event:</strong> ${escapeHtml(type)}</p>
+        <p><strong>To:</strong> ${escapeHtml(data.to?.join(', '))}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(data.subject)}</p>
+        <p><strong>Time:</strong> ${escapeHtml(data.created_at)}</p>
+        ${data.bounce ? `<p><strong>Bounce reason:</strong> ${escapeHtml(JSON.stringify(data.bounce))}</p>` : ''}
       `,
     })
   }
